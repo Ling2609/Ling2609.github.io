@@ -1,109 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects | Low Wei Ling</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Low Wei Ling</title>
+  <meta name="description" content="Projects in Java, Python and React. Seeking a graduate software engineering role from 2027.">
+  <link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    // Light is the default at any hour, and its sky follows the clock in Malaysia. Dark is on only if the visitor picked it.
+    // To preview an hour, add ?sky=18 to the address (?sky=22 shows dark).
+    function setSky() {
+      const asked = new URLSearchParams(location.search).get('sky'); let pick = null;
+      try { pick = asked === null ? localStorage.getItem('look') : null; } catch {}
+      const h = +(asked ?? (Date.now() / 36e5 + 8) % 24), dark = asked === null ? pick === 'dark' : h < 6.5 || h >= 19.5;
+      document.documentElement.dataset.sky = dark ? 'night' : h < 9 || h >= 19.5 ? 'dawn' : h < 17 ? 'day' : 'gold';
+      document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#2c3b5e' : '#ffffff');
+    }
+    setSky();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects | Low Wei Ling">
+  <meta property="og:description" content="Projects in Java, Python and React. Seeking a graduate software engineering role from 2027.">
+  <meta property="og:image" content="https://ling2609.github.io/assets/share.jpg">
+  <meta property="og:url" content="https://ling2609.github.io/projects.html">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" href="https://github.com/Ling2609.png">
-
-    <meta property="og:title" content="Low Wei Ling | Software Engineer Portfolio">
-    <meta property="og:description" content="Projects in Java, Python and React. Seeking a graduate software engineering role from 2027.">
-    <meta property="og:image" content="https://github.com/Ling2609.png">
-    <meta property="og:url" content="https://ling2609.github.io/">
-    <meta name="theme-color" content="#3498db">
+  <script src="site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 25V13h14" stroke="#10213f" stroke-width="4.5"/><path d="m19 6 8 7-8 7z" fill="#ffc21f" stroke="#ffc21f" stroke-width="2.5"/></svg>Low Wei Ling</a>
+    <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="projects.html" aria-current=page>Projects</a></li><li><a href="achievements.html">Achievements</a></li><li><a href="connect.html">Connect</a></li></ul></nav>
+    <button type="button" class="look" data-look hidden>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7 9.8 9.8 0 1 0 12.6 12.6.6.6 0 0 0-.7-.8Z"/></svg>
+    </button>
+  </div>
+  <div class="wrap title">
+    <h1>Projects</h1>
+    <p>Seven projects in Java, Python, React, Flutter, C++ and R.</p>
+  </div>
+</header>
+<main id="main">
+<div class="wrap trail">
+  <section class="stop" id="skillmap"><span class="pattern" style="--p:url(assets/patterns/map.svg)" aria-hidden="true"></span>
+    <div class="feature">
+      <div class="text">
+        <h2>SkillMap</h2>
+        <p>Final year project, in progress. Turns academic records into skill profiles, matches them to live Malaysian and Singapore ICT jobs and explains the skill gaps.</p>
+        <p class="stack">React, FastAPI, PostgreSQL, MongoDB</p>
+        <a class="btn" href="https://github.com/Ling2609/fyp-skill-map" target="_blank" rel="noopener"><span>View SkillMap on GitHub</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      </div>
+      <div data-screens>
+        <div class="tabs" role="group" aria-label="SkillMap screens"><button type="button" aria-pressed="true" data-src="assets/shots/skillmap-dashboard.webp" data-alt="SkillMap student dashboard: five of ten skills matched for the chosen goal, with top job matches">Dashboard</button><button type="button" aria-pressed="false" data-src="assets/shots/skillmap-gap.webp" data-alt="SkillMap job page: the job ad beside the skills the student has and still needs">Skill gap</button><button type="button" aria-pressed="false" data-src="assets/shots/skillmap-matches.webp" data-alt="SkillMap job matches: live openings ranked by how many required skills fit">Job matches</button></div>
+        <div class="shot"><img src="assets/shots/skillmap-dashboard.webp" width="1440" height="900" alt="SkillMap student dashboard: five of ten skills matched for the chosen goal, with top job matches"></div>
+      </div>
+    </div>
+  </section>
 
-    <header>
-        <h1>My Projects</h1>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="projects.html">Projects</a>
-            <a href="achievements.html">Achievements</a>
-            <a href="connect.html">Connect</a>
-        </nav>
-    </header>
+  <section class="stop" id="lumina"><span class="pattern" style="--p:url(assets/patterns/floor.svg)" aria-hidden="true"></span>
+    <div class="feature">
+      <div class="text">
+        <h2>Lumina Smart Evacuation System</h2>
+        <p><strong>1st Runner-Up, Tech 4 Good Challenge 2026 Grand Finale.</strong> A team-of-3 prototype that reroutes evacuees as hazards change. I worked on firmware, A* rerouting, backend and the digital twin dashboard.</p>
+        <p class="stack">Python, Flask, React, ESP32, Arduino IDE, MQTT, YOLO</p>
+        <p>You can <a href="index.html">try the rerouting on the home page</a>.</p>
+        <a class="btn" href="https://github.com/Ling2609/lumina-evacuation" target="_blank" rel="noopener"><span>View Lumina on GitHub</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      </div>
+      <div class="shot"><img src="assets/shots/lumina-twin.webp" width="1296" height="936" alt="Lumina dashboard: digital twin floor plan with rooms, corridor sensor points and three exits" loading=lazy></div>
+    </div>
+  </section>
 
-    <section>
-        <h2>Recent Works</h2>
+  <section class="stop" id="makan-apa"><span class="pattern" style="--p:url(assets/patterns/plates.svg)" aria-hidden="true"></span>
+    <div class="feature">
+      <div class="text">
+        <h2>Makan Apa?</h2>
+        <p>Picks one meal that fits your budget, allergies, dietary rules and time.</p>
+        <p class="stack">HTML, CSS, JavaScript</p>
+        <a class="btn" href="https://github.com/Ling2609/makan-apa" target="_blank" rel="noopener"><span>View Makan Apa? on GitHub</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      </div>
+      <div class="pair">
+        <div class="shot"><img src="assets/shots/makan-landing.webp" width="1280" height="590" alt="Makan Apa? landing page with a sample meal pick and the reasons for it" loading=lazy></div>
+        <div class="shot"><img src="assets/shots/makan-pick.webp" width="390" height="844" alt="Makan Apa? on a phone: dhal curry picked for dinner at RM 2.00" loading=lazy></div>
+      </div>
+    </div>
+  </section>
 
-        <div class="project-card">
-            <h3>SkillMap (Final Year Project, in progress)</h3>
-            <p class="tech-stack">Stack: React, FastAPI, PostgreSQL, MongoDB</p>
-            <p>Turns academic records into skill profiles, matches them to live Malaysian and Singapore ICT jobs and explains the skill gaps.</p>
-            <a href="https://github.com/Ling2609/fyp-skill-map" target="_blank">View on GitHub</a>
-        </div>
+  <section class="stop" id="customer-analytics"><span class="pattern" style="--p:url(assets/patterns/chart.svg)" aria-hidden="true"></span>
+    <div class="feature">
+      <div class="text">
+        <h2>Customer Analytics &amp; Predictive Modeling</h2>
+        <p>Which customers rate highly, and why? I tested the drivers of satisfaction (Chi-Square, Cramer's V, Multiple Correspondence Analysis), then trained XGBoost and Random Forest models, using SMOTE for class imbalance. Leaflet maps show rating trends by region.</p>
+        <p class="stack">R, XGBoost, Caret, Leaflet</p>
+        <a class="btn" href="https://github.com/Ling2609/R_Customer_Ratings_Analysis" target="_blank" rel="noopener"><span>View the analysis on GitHub</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      </div>
+      <div class="shot"><img src="assets/shots/ratings-map.webp" width="1280" height="668" alt="World map of the share of high ratings by country, with Canada at 68.5 percent" loading=lazy></div>
+    </div>
+  </section>
 
-        <div class="project-card">
-            <h3>Lumina Smart Evacuation System</h3>
-            <p class="tech-stack">Stack: Python, Flask, React, ESP32, MQTT</p>
-            <p>1st Runner-Up, Tech 4 Good Challenge 2026 Grand Finale. A team-of-3 prototype that reroutes evacuees as hazards change. I worked on firmware, routing, backend and dashboard.</p>
-            <a href="https://github.com/Ling2609/lumina-evacuation" target="_blank">View on GitHub</a>
-        </div>
-
-        <div class="project-card">
-            <h3>APU Hotel Management System</h3>
-            <p class="tech-stack">Stack: Jakarta EE, GlassFish, PostgreSQL</p>
-            <p>A pair assignment. I developed the counter staff and customer functions: booking, check-in/check-out, receipts and password reset.</p>
-            <a href="https://github.com/Ling2609/APU-HRMS" target="_blank">View on GitHub</a>
-        </div>
-
-        <div class="project-card">
-            <h3>Makan Apa?</h3>
-            <p class="tech-stack">Stack: HTML, CSS, JavaScript</p>
-            <p>Picks one meal that fits your budget, allergies, dietary rules and time.</p>
-            <a href="https://github.com/Ling2609/makan-apa" target="_blank">View on GitHub</a>
-        </div>
-
-        <div class="project-card">
-            <h3>Productivity Tracking Mobile App 🎯</h3>
-            <p class="tech-stack">Stack: Flutter, Firebase, Google Gemini API</p>
-            <p>
-                A cross-platform productivity application built with Flutter and Firebase. 
-                It helps users enhance focus, track distractions, and monitor moods using 
-                <strong>Smart Task Tracking</strong> and <strong>AI Assistance 🤖</strong>. 
-                While the system features three distinct roles (User, Coach, Admin), 
-                I specialized in the <strong>Coach Role</strong>, engineering the dashboard for mentors 
-                to manage client relationships, view <strong>AI-driven Risk Diagnostics</strong>, 
-                and drive engagement through a custom <strong>Gamification System 🏆</strong>.
-            </p>
-            <a href="https://github.com/sevenpluseight/focusflow" target="_blank">View on GitHub</a> 
-        </div>
-
-        <div class="project-card">
-            <h3>Hospital Patient Care Management System 🏥</h3>
-            <p class="tech-stack">Stack: C++, Data Structures, File I/O</p>
-            <p>
-                A console-based simulation designed to optimize hospital resource management during peak operations. 
-                I developed the <strong>Emergency Department Module</strong>, implementing a custom 
-                <strong>Priority Queue</strong> using linked lists to automatically triage critical patients 
-                based on severity. To meet strict performance constraints, I utilized 
-                <strong>Manual Memory Management</strong> (avoiding STL libraries) and built the integration logic 
-                to coordinate real-time ambulance dispatch and medical supply logging.
-            </p>
-            <a href="https://github.com/sevenpluseight/dstr-lab2" target="_blank">View on GitHub</a>
-        </div>
-
-        <div class="project-card">
-            <h3>Customer Analytics & Predictive Modeling 📊</h3>
-            <p class="tech-stack">Stack: R, XGBoost, Caret, Leaflet</p>
-            <p>
-                An end-to-end data science project analyzing customer demographics and rating behaviors. 
-                I conducted rigorous statistical testing (Chi-Square, Cramer's V) and <strong>Multiple Correspondence Analysis (MCA)</strong> 
-                to identify key drivers of satisfaction. To predict high-value customers, I trained and optimized 
-                <strong>XGBoost</strong> and <strong>Random Forest</strong> models, addressing class imbalance using <strong>SMOTE</strong>. 
-                Additionally, I developed interactive geospatial visualizations using <strong>Leaflet</strong> to map regional rating trends.
-            </p>
-            <a href="https://github.com/Ling2609/R_Customer_Ratings_Analysis" target="_blank">View On GitHub</a>
-        </div>
-
-    </section>
-
-    <footer>
-        <p>© 2026 Low Wei Ling. All Rights Reserved.</p>
-    </footer>
-
+  <section class="stop" id="more-projects"><span class="pattern" style="--p:url(assets/patterns/code.svg)" aria-hidden="true"></span>
+    <h2>More projects</h2>
+    <ul class="others">
+      <li><a class="open" href="https://github.com/Ling2609/APU-HRMS" target="_blank" rel="noopener">
+        <div><h3>APU Hotel Management System</h3><p class="stack">Jakarta EE, GlassFish, PostgreSQL</p></div>
+        <p>A pair project. I developed the counter staff and customer functions: booking, check-in/check-out, receipts and password reset.</p>
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20 20 6M9 6h11v11"/></svg>
+      </a></li>
+      <li><a class="open" href="https://github.com/sevenpluseight/focusflow" target="_blank" rel="noopener">
+        <div><h3>Productivity Tracking Mobile App</h3><p class="stack">Flutter, Firebase, Google Gemini API</p></div>
+        <p>Helps users focus, track distractions and monitor moods, with three roles: User, Coach and Admin. I built the Coach role: the dashboard for managing clients, AI-driven risk diagnostics and a custom gamification system.</p>
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20 20 6M9 6h11v11"/></svg>
+      </a></li>
+      <li><a class="open" href="https://github.com/sevenpluseight/dstr-lab2" target="_blank" rel="noopener">
+        <div><h3>Hospital Patient Care Management System</h3><p class="stack">C++, Data Structures, File I/O</p></div>
+        <p>A console simulation of hospital resources at peak hours. I developed the Emergency Department module: a priority queue on linked lists that triages patients by severity, with manual memory management (no STL), ambulance dispatch and medical supply logging.</p>
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20 20 6M9 6h11v11"/></svg>
+      </a></li>
+    </ul>
+  </section>
+</div>
+</main>
+<footer class="band end">
+  <div class="wrap">
+    <div class="ask">
+    <h2>Hiring a graduate software engineer for 2027?</h2>
+    <div class="row">
+      <a class="btn" href="mailto:weilinglow0926@gmail.com">Email me <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      <a class="btn line" href="assets/RESUME.pdf" target="_blank" rel="noopener">Open résumé (PDF)</a>
+    </div>
+    </div>
+    <div class="fine">
+      <p><a href="https://github.com/Ling2609">GitHub</a><a href="https://www.linkedin.com/in/low-weiling-b7b190364/">LinkedIn</a></p>
+      <p>© 2026 Low Wei Ling</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

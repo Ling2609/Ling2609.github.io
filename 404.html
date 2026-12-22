@@ -1,92 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page Not Found | Low Wei Ling</title>
-    <link rel="stylesheet" href="style.css">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="icon" href="https://github.com/Ling2609.png">
-    <meta name="theme-color" content="#3498db">
-
-    <style>
-        /* Specific styles just for the 404 page */
-        body {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background-color: #f4f4f9;
-            text-align: center;
-            padding: 20px;
-        }
-
-        .error-container {
-            max-width: 600px;
-            padding: 40px;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05); /* Soft shadow */
-        }
-
-        h1 {
-            font-size: 6rem;
-            margin: 0;
-            color: #3498db;
-            line-height: 1;
-        }
-
-        .icon-404 {
-            font-size: 3rem;
-            color: #3498db;
-            margin-bottom: 10px;
-            animation: float 3s ease-in-out infinite; /* Floating animation */
-        }
-
-        h2 {
-            font-size: 1.5rem;
-            color: #333;
-            margin-top: 10px;
-        }
-
-        p {
-            color: #666;
-            margin-bottom: 30px;
-        }
-
-        /* Tiny floating animation */
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-            100% { transform: translateY(0px); }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Low Wei Ling</title>
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    // Light is the default at any hour, and its sky follows the clock in Malaysia. Dark is on only if the visitor picked it.
+    // To preview an hour, add ?sky=18 to the address (?sky=22 shows dark).
+    function setSky() {
+      const asked = new URLSearchParams(location.search).get('sky'); let pick = null;
+      try { pick = asked === null ? localStorage.getItem('look') : null; } catch {}
+      const h = +(asked ?? (Date.now() / 36e5 + 8) % 24), dark = asked === null ? pick === 'dark' : h < 6.5 || h >= 19.5;
+      document.documentElement.dataset.sky = dark ? 'night' : h < 9 || h >= 19.5 ? 'dawn' : h < 17 ? 'day' : 'gold';
+      document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#2c3b5e' : '#ffffff');
+    }
+    setSky();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
-<body>
-
-    <div class="error-container">
-        <div class="icon-404">
-            <i class="fas fa-ghost"></i>
-        </div>
-
-        <h1>404</h1>
-        <h2>Oops! Page Not Found</h2>
-        
-        <p>
-            It seems you've ventured into the unknown.<br>
-            The page you are looking for doesn't exist or has been moved.
-        </p>
-        
-        <a href="/" class="resume-btn" style="background-color: #3498db; padding: 12px 30px;">
-            <i class="fas fa-home" style="margin-right: 8px;"></i> Go Back Home
-        </a>
-    </div>
-
-    <footer style="margin-top: 30px; background: transparent; color: #999;">
-        <p style="font-size: 0.8rem;">© 2026 Low Wei Ling.</p>
-    </footer>
-
+<body class="band">
+<main class="wrap lost">
+  <svg viewBox="0 0 460 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M14 100H180" stroke="var(--ink)" stroke-width="12"/><path d="M250 100h196" stroke="var(--ink)" stroke-opacity=".35" stroke-width="12" stroke-dasharray="1 24"/>
+    <circle cx="215" cy="100" r="17" fill="#10213f" stroke="#fff" stroke-width="4"/><path d="m209 94 12 12m0-12-12 12" stroke="#fff" stroke-width="4"/>
+    <path d="M130 100V34h110" stroke="#ffc21f" stroke-width="12"/><path d="m238 16 26 18-26 18z" fill="#ffc21f" stroke="#ffc21f" stroke-width="6"/>
+  </svg>
+  <h1>This way is closed</h1>
+  <p>The page doesn't exist or has moved (error 404).</p>
+  <div><a class="btn" href="/">Go to the home page <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div>
+</main>
 </body>
 </html>

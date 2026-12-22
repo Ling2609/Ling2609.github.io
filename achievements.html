@@ -1,286 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Achievements | Low Wei Ling</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="https://github.com/Ling2609.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Achievements | Low Wei Ling</title>
+  <meta name="description" content="Projects in Java, Python and React. Seeking a graduate software engineering role from 2027.">
+  <link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    // Light is the default at any hour, and its sky follows the clock in Malaysia. Dark is on only if the visitor picked it.
+    // To preview an hour, add ?sky=18 to the address (?sky=22 shows dark).
+    function setSky() {
+      const asked = new URLSearchParams(location.search).get('sky'); let pick = null;
+      try { pick = asked === null ? localStorage.getItem('look') : null; } catch {}
+      const h = +(asked ?? (Date.now() / 36e5 + 8) % 24), dark = asked === null ? pick === 'dark' : h < 6.5 || h >= 19.5;
+      document.documentElement.dataset.sky = dark ? 'night' : h < 9 || h >= 19.5 ? 'dawn' : h < 17 ? 'day' : 'gold';
+      document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#2c3b5e' : '#ffffff');
+    }
+    setSky();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Achievements | Low Wei Ling">
+  <meta property="og:description" content="Projects in Java, Python and React. Seeking a graduate software engineering role from 2027.">
+  <meta property="og:image" content="https://ling2609.github.io/assets/share.jpg">
+  <meta property="og:url" content="https://ling2609.github.io/achievements.html">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <meta property="og:title" content="Low Wei Ling | Software Engineer Portfolio">
-    <meta property="og:description" content="Projects in Java, Python and React. Seeking a graduate software engineering role from 2027.">
-    <meta property="og:image" content="https://github.com/Ling2609.png">
-    <meta property="og:url" content="https://ling2609.github.io/">
-    <meta name="theme-color" content="#3498db">
+  <script src="site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 25V13h14" stroke="#10213f" stroke-width="4.5"/><path d="m19 6 8 7-8 7z" fill="#ffc21f" stroke="#ffc21f" stroke-width="2.5"/></svg>Low Wei Ling</a>
+    <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="achievements.html" aria-current=page>Achievements</a></li><li><a href="connect.html">Connect</a></li></ul></nav>
+    <button type="button" class="look" data-look hidden>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7 9.8 9.8 0 1 0 12.6 12.6.6.6 0 0 0-.7-.8Z"/></svg>
+    </button>
+  </div>
+  <div class="wrap title">
+    <h1>Achievements</h1>
+    <p>Two awards, cloud and AI courses, hackathons and peer leadership.</p>
+  </div>
+</header>
+<main id="main">
+<div class="wrap trail">
+  <section class="stop"><span class="pattern" style="--p:url(assets/patterns/medal.svg)" aria-hidden="true"></span>
+    <h2>Awards</h2>
+    <div class="wins">
+      <div>
+        <a class="shot" href="assets/Tech4Good_2026.jpeg" target="_blank" rel="noopener"><img src="assets/preview/tech4good-2026.webp" width="880" height="615" alt="Tech 4 Good Challenge 2026 certificate of achievement"></a>
+        <div>
+        <h3>1st Runner-Up, Tech 4 Good Challenge 2026 Grand Finale</h3>
+        <p class="soft">Lumina Smart Evacuation System, ViTrox Campus, Penang, July 2026</p>
+        </div>
+      </div>
+      <div>
+        <a class="shot" href="assets/Vice%20Chancellor%27s%20List%202024_2025.pdf" target="_blank" rel="noopener"><img src="assets/preview/vice-chancellor-s-list-2024-2025.webp" width="623" height="880" alt="Vice Chancellor's List certificate"></a>
+        <div>
+        <h3>Vice Chancellor's List for Academic Excellence</h3>
+        <p class="soft">Asia Pacific University (APU), 2024/2025</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <header>
-        <h1>Achievements & Activities</h1>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="projects.html">Projects</a>
-            <a href="achievements.html">Achievements</a>
-            <a href="connect.html">Connect</a>
-        </nav>
-    </header>
-
-    <section>
-        <h2>🏅 Certifications & Badges</h2>
-        <ul class="credential-list">
-            <li>
-                <h3>Vice Chancellor's List for Academic Excellence</h3>
-                <p class="meta">Asia Pacific University (APU) | 2024/2025</p>
-                <a href="assets/Vice%20Chancellor's%20List%202024_2025.pdf" target="_blank" class="view-link">
-                    📄 View Certificate
-                </a>
-            </li>
-
-            <li>
-                <h3>Anthropic Course Completions: Claude API, Model Context Protocol, Claude Code in Action, Agent Skills, Subagents</h3>
-                <p class="meta">Anthropic | 2026</p>
-            </li>
-
-            <li>
-                <h3>Personal Data Protection: Rights of Data Subjects (Act 709)</h3>
-                <p class="meta">Ministry of Digital Malaysia | December 2026</p>
-                <a href="assets/RakyatDigital_Personal_Data_Protection.pdf" target="_blank" class="view-link">
-                    🔒 View Certificate
-                </a>
-            </li>
-
-            <li>
-                <h3>AI Nation 2030: The MADANI Approach &amp; Public Sector AI (GPAISA)</h3>
-                <p class="meta">Ministry of Digital Malaysia &amp; Jabatan Digital Negara | September 2026</p>
-                <div style="margin-top: 5px;">
-                    <a href="assets/RakyatDigital_AI_Nation_2030.pdf" target="_blank" class="view-link">🇲🇾 AI Nation 2030</a> | 
-                    <a href="assets/RakyatDigital_AI_GPAISA.pdf" target="_blank" class="view-link">🏛️ GPAISA</a>
-                </div>
-            </li>
-
-            <li>
-                <h3>Agentic AI for All</h3>
-                <p class="meta">Ministry of Digital Malaysia | July 2026</p>
-                <a href="assets/RakyatDigital_Agentic_AI.png" target="_blank" class="view-link">
-                    🤖 View Certificate
-                </a>
-            </li>
-
-            <li>
-                <h3>AWS Cloud Quest: Data Analytics</h3>
-                <p class="meta">Amazon Web Services (AWS) | April 2026</p>
-                <a href="assets/AWS_CloudQuest_DataAnalytics.pdf" target="_blank" class="view-link">
-                    📊 View Certificate
-                </a>
-            </li>
-
-            <li>
-                <h3>AWS Partner: Co-selling with AWS</h3>
-                <p class="meta">Amazon Web Services (AWS) | April 2026</p>
-                <a href="assets/AWS_Partner_Coselling.pdf" target="_blank" class="view-link">
-                    🤝 View Certificate
-                </a>
-            </li>
-
-            <li>
-                <h3>Gemini Certified Student (K12) &amp; Google AI for K12 Educators</h3>
-                <p class="meta">Google for Education | April 2026</p>
-                <div style="margin-top: 5px;">
-                    <a href="assets/Google_Gemini_Certified_Student.pdf" target="_blank" class="view-link">✨ Gemini Certified Student</a> | 
-                    <a href="assets/Google_AI_for_K12_Educators.pdf" target="_blank" class="view-link">🎓 Google AI for Educators</a>
-                </div>
-            </li>
-
-            <li>
-                <h3>Quantum Untuk Rakyat</h3>
-                <p class="meta">Ministry of Digital Malaysia | April 2026</p>
-                <a href="assets/RakyatDigital_Quantum_Computing.png" target="_blank" class="view-link">
-                    ⚛️ View Certificate
-                </a>
-            </li>
-
-            <li>
-                <h3>PMI Kickoff: Agile &amp; Predictive Project Management</h3>
-                <p class="meta">Project Management Institute (PMI)</p>
-                <div style="margin-top: 5px;">
-                    <a href="assets/PMI_Kickoff_Agile.png" target="_blank" class="view-link">🏅 Agile Badge</a> | 
-                    <a href="assets/PMI_Kickoff_Predictive.png" target="_blank" class="view-link">🏅 Predictive Badge</a>
-                </div>
-            </li>
-
-            <li>
-                <h3>Rakyat Digital Series: AI, Cloud, Cybersecurity &amp; Blockchain</h3>
-                <p class="meta">Ministry of Digital Malaysia (MyDIGITAL / Intel / Microsoft) | December 2025</p>
-                <div style="margin-top: 5px;">
-                    <a href="assets/RakyatDigital_AI_Fluency.png" target="_blank" class="view-link">🤖 AI Fluency</a> | 
-                    <a href="assets/RakyatDigital_AI_Safety.png" target="_blank" class="view-link">🛡️ AI Safety</a> | 
-                    <a href="assets/RakyatDigital_Generative_AI.png" target="_blank" class="view-link">✨ Generative AI</a> | 
-                    <a href="assets/RakyatDigital_Cloud.png" target="_blank" class="view-link">☁️ Cloud</a> | 
-                    <a href="assets/RakyatDigital_Cybersecurity.png" target="_blank" class="view-link">🔐 CyberSAFE</a> | 
-                    <a href="assets/RakyatDigital_Blockchain.png" target="_blank" class="view-link">⛓️ Blockchain</a>
-                </div>
-            </li>
-            
-            <li>
-                <h3>Official Practice Exam: AWS Certified AI Practitioner (AIF-C01 - English)</h3>
-                <p class="meta">Amazon Web Services (AWS) | December 2025</p>
-                <a href="assets/AWS_AI_Practitioner.pdf" target="_blank" class="view-link">
-                    🤖 View Certificate
-                </a>
-            </li>
-
-            <li>
-                <h3>Official Practice Exam: AWS Certified Cloud Practitioner (CLF-C02 - English)</h3>
-                <p class="meta">Amazon Web Services (AWS) | December 2025</p>
-                <a href="assets/AWS_Cloud_Practitioner.pdf" target="_blank" class="view-link">
-                    ☁️ View Certificate
-                </a>
-            </li>
-
-            <li>
-                <h3>Official Practice Exam: AWS Certified Developer - Associate (DVA-C02 - English)</h3>
-                <p class="meta">Amazon Web Services (AWS) | December 2025</p>
-                <a href="assets/AWS_Developer.pdf" target="_blank" class="view-link">
-                    👨‍💻 View Certificate
-                </a>
-            </li>
-
-            <li>
-                <h3>Official Practice Exam: AWS Certified Solutions Architect - Associate (SAA-C03 - English)</h3>
-                <p class="meta">Amazon Web Services (AWS) | December 2025</p>
-                <a href="assets/AWS_Solutions_Architect.pdf" target="_blank" class="view-link">
-                    💡 View Certificate
-                </a>
-            </li>
-
-            <li>
-                <h3>AWS Cloud Quest: Cloud Practitioner - Training Badge</h3>
-                <p class="meta">Amazon Web Services (AWS) | December 2025</p>
-                <div style="margin-top: 5px;">
-                    <a href="assets/AWS_CloudQuest_Cloud.pdf" target="_blank" class="view-link">☁️ View Certificate</a> | 
-                    <a href="https://www.credly.com/badges/3a0f101f-fb83-40f0-9bb8-1f75e5a3f3fe/public_url" target="_blank" class="view-link">🤖 View Credly Badge</a>
-                </div>
-            </li>
-
-            <li>
-                <h3>AWS Cloud Quest: Generative AI Practitioner - Training Badge</h3>
-                <p class="meta">Amazon Web Services (AWS) | December 2025</p>
-                <div style="margin-top: 5px;">
-                    <a href="assets/AWS_CloudQuest_GenAI.pdf" target="_blank" class="view-link">🤖 View Certificate</a> | 
-                    <a href="https://www.credly.com/badges/1fe43884-26ec-4608-bb89-9e7a94998130/public_url" target="_blank" class="view-link">🤖 View Credly Badge</a>
-                </div>
-            </li>
-
-            <li>
-                <h3>AWS Cloud Quest: Serverless Developer - Training Badge</h3>
-                <p class="meta">Amazon Web Services (AWS) | December 2025</p>
-                <div style="margin-top: 5px;">
-                    <a href="assets/AWS_CloudQuest_ServerlessDeveloper.pdf" target="_blank" class="view-link">👨‍💻 View Certificate</a> | 
-                    <a href="https://www.credly.com/badges/262d9b99-89d2-4135-aea0-7f659ef6cb47/public_url" target="_blank" class="view-link">🤖 View Credly Badge</a>
-                </div>
-            </li>
-
-            <li>
-                <h3>AWS Cloud Quest: Solutions Architect - Training Badge</h3>
-                <p class="meta">Amazon Web Services (AWS) | December 2025</p>
-                <div style="margin-top: 5px;">
-                    <a href="assets/AWS_CloudQuest_Solutions Architect.pdf" target="_blank" class="view-link">💡 View Certificate</a> | 
-                    <a href="https://www.credly.com/badges/e046e2b0-179e-4f14-a126-2682a7aaa29d/public_url" target="_blank" class="view-link">🤖 View Credly Badge</a>
-                </div>
-            </li>
-
-            <li>
-                <h3>MY5G Ericsson Malaysia Pioneers Programme</h3>
-                <p class="meta">ERICSSON | October 2025</p>
-                <div style="margin-top: 5px;">
-                    <a href="assets/Ericsson_Badge.png" target="_blank" class="view-link">🏅 View Badge</a> | 
-                    <a href="https://www.credly.com/badges/8e4c6d1a-206e-455f-8e2d-15d837c1a6b9/public_url" target="_blank" class="view-link">🤖 View Credly Badge</a> | 
-                    <a href="assets/Ericsson_Mod1.pdf" target="_blank" class="view-link">📶 Module 1</a> | 
-                    <a href="assets/Ericsson_Mod2.pdf" target="_blank" class="view-link">📶 Module 2</a> | 
-                    <a href="assets/Ericsson_Mod3.pdf" target="_blank" class="view-link">📶 Module 3</a>
-                </div>
-            </li>
-
-            <li>
-                <h3>AI Fluency: Explore AI for All</h3>
-                <p class="meta">HRD Corp e-LATiH | March 2025</p>
-                <a href="assets/AI%20Fluency.pdf" target="_blank" class="view-link">
-                    ✅ View Certificate
-                </a>
-            </li>
-
-            <li>
-                <h3>AI Aware & Appreciation Badges</h3>
-                <p class="meta">MDEC & Intel | 2024</p>
-                <div style="margin-top: 5px;">
-                    <a href="assets/LOW%20WEI%20LING_AI_AWARE_BADGE.png" target="_blank" class="view-link">🏅 Aware Badge</a> | 
-                    <a href="assets/LOW%20WEI%20LING_AI_APPRECIATE_BADGE.png" target="_blank" class="view-link">🏅 Appreciation Badge</a>
-                </div>
-            </li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>🚀 Extra-Curricular & Events</h2>
-        <ul class="credential-list">
-            <li>
-                <h3>1st Runner-Up, Tech 4 Good Challenge 2026 Grand Finale</h3>
-                <p class="meta">Lumina Smart Evacuation System | ViTrox Campus, Penang | July 2026</p>
-                <a href="assets/Tech4Good_2026.jpeg" target="_blank" class="view-link">
-                    🏆 View Certificate
-                </a>
-            </li>
-            <li>
-                <h3>Digital Literacy Awareness Webinar: Responsible Use of AI in Academic Learning</h3>
-                <p class="meta">Asia Pacific University (APU)</p>
-                <a href="assets/Digital_Literacy_Awareness_Webinar.pdf" target="_blank" class="view-link">
-                    📄 View Certificate
-                </a>
-            </li>
-            <li>
-                <h3>Great Malaysia AI Hackathon</h3>
-                <p class="meta">APU | September 2025</p>
-                <a href="assets/Great%20AI%20Hackathon.png" target="_blank" class="view-link">
-                    💡 View Certificate
-                </a>
-            </li>
-            <li>
-                <h3>The FinTech 101 Seminar</h3>
-                <p class="meta">Malaysian Youth FinTech Association | August 2025</p>
-                <a href="assets/LOW%20WEI%20LING_FINTECH101.pdf" target="_blank" class="view-link">
-                    ₿ View Certificate
-                </a>
-            </li>
-            <li>
-                <h3>APU Sustainability Hackathon</h3>
-                <p class="meta">APU | July 2025</p>
-                <a href="assets/APU%20Sustainability%20Hackathon.pdf" target="_blank" class="view-link">
-                    🌍 View Certificate
-                </a>
-            </li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>👥 Leadership</h2>
-        <ul class="credential-list">
-            <li>
-                <h3>Peer Leader (Adapted Classwide Peer Tutoring)</h3>
-                <p class="meta">APU | August – November 2024</p>
-                <p style="margin-top: 5px; color: #555;">
-                    Facilitated peer learning sessions to enhance group understanding of academic topics, 
-                    developing strong communication and leadership skills.
-                </p>
-                <a href="assets/APU_Peer_Leader_Math_Tutoring.jpeg" target="_blank" class="view-link">
-                    📄 View Certificate
-                </a>
-            </li>
-        </ul>
-    </section>
-
-    <footer>
-        <p>© 2026 Low Wei Ling. All Rights Reserved.</p>
-    </footer>
-
+  <section class="stop"><span class="pattern" style="--p:url(assets/patterns/certificate.svg)" aria-hidden="true"></span>
+    <h2>Certificates, courses and events</h2>
+    <div class="filters" role="group" aria-label="Filter the list"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="aws" aria-pressed="false">AWS</button><button type="button" data-filter="mod" aria-pressed="false">Ministry of Digital</button><button type="button" data-filter="other" aria-pressed="false">Other courses</button><button type="button" data-filter="act" aria-pressed="false">Events and leadership</button><span data-count aria-live="polite">26 shown</span></div>
+    <div class="certs">
+      <ul data-certs>
+      <li data-cat="mod" class=is-shown><div class="thumb"><img src="assets/preview/rakyatdigital-personal-data-protection.webp" width="880" height="622" alt="" loading="lazy"></div><h3>Personal Data Protection: Rights of Data Subjects (Act 709)</h3><p class="soft">Ministry of Digital Malaysia, December 2026</p><div class=links><a href="assets/RakyatDigital_Personal_Data_Protection.pdf" data-img="assets/preview/rakyatdigital-personal-data-protection.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for Personal Data Protection: Rights of Data Subjects (Act 709)</span></a></div></li>
+      <li data-cat="mod"><div class="thumb"><img src="assets/preview/rakyatdigital-ai-nation-2030.webp" width="880" height="623" alt="" loading="lazy"></div><h3>AI Nation 2030: The MADANI Approach &amp; Public Sector AI (GPAISA)</h3><p class="soft">Ministry of Digital Malaysia &amp; Jabatan Digital Negara, September 2026</p><div class=links><a href="assets/RakyatDigital_AI_Nation_2030.pdf" data-img="assets/preview/rakyatdigital-ai-nation-2030.webp" target="_blank" rel="noopener">AI Nation 2030<span class="sr"> for AI Nation 2030: The MADANI Approach &amp; Public Sector AI (GPAISA)</span></a><a href="assets/RakyatDigital_AI_GPAISA.pdf" data-img="assets/preview/rakyatdigital-ai-gpaisa.webp" target="_blank" rel="noopener">GPAISA<span class="sr"> for AI Nation 2030: The MADANI Approach &amp; Public Sector AI (GPAISA)</span></a></div></li>
+      <li data-cat="mod"><div class="thumb"><img src="assets/preview/rakyatdigital-agentic-ai.webp" width="880" height="623" alt="" loading="lazy"></div><h3>Agentic AI for All</h3><p class="soft">Ministry of Digital Malaysia, July 2026</p><div class=links><a href="assets/RakyatDigital_Agentic_AI.png" data-img="assets/preview/rakyatdigital-agentic-ai.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for Agentic AI for All</span></a></div></li>
+      <li data-cat="aws"><div class="thumb"><img src="assets/preview/aws-cloudquest-dataanalytics.webp" width="880" height="680" alt="" loading="lazy"></div><h3>AWS Cloud Quest: Data Analytics</h3><p class="soft">Amazon Web Services (AWS), April 2026</p><div class=links><a href="assets/AWS_CloudQuest_DataAnalytics.pdf" data-img="assets/preview/aws-cloudquest-dataanalytics.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for AWS Cloud Quest: Data Analytics</span></a></div></li>
+      <li data-cat="aws"><div class="thumb"><img src="assets/preview/aws-partner-coselling.webp" width="880" height="680" alt="" loading="lazy"></div><h3>AWS Partner: Co-selling with AWS</h3><p class="soft">Amazon Web Services (AWS), April 2026</p><div class=links><a href="assets/AWS_Partner_Coselling.pdf" data-img="assets/preview/aws-partner-coselling.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for AWS Partner: Co-selling with AWS</span></a></div></li>
+      <li data-cat="other"><div class="thumb"><img src="assets/preview/google-gemini-certified-student.webp" width="680" height="880" alt="" loading="lazy"></div><h3>Gemini Certified Student (K12) &amp; Google AI for K12 Educators</h3><p class="soft">Google for Education, April 2026</p><div class=links><a href="assets/Google_Gemini_Certified_Student.pdf" data-img="assets/preview/google-gemini-certified-student.webp" target="_blank" rel="noopener">Gemini Certified Student<span class="sr"> for Gemini Certified Student (K12) &amp; Google AI for K12 Educators</span></a><a href="assets/Google_AI_for_K12_Educators.pdf" data-img="assets/preview/google-ai-for-k12-educators.webp" target="_blank" rel="noopener">Google AI for Educators<span class="sr"> for Gemini Certified Student (K12) &amp; Google AI for K12 Educators</span></a></div></li>
+      <li data-cat="mod"><div class="thumb"><img src="assets/preview/rakyatdigital-quantum-computing.webp" width="880" height="622" alt="" loading="lazy"></div><h3>Quantum Untuk Rakyat</h3><p class="soft">Ministry of Digital Malaysia, April 2026</p><div class=links><a href="assets/RakyatDigital_Quantum_Computing.png" data-img="assets/preview/rakyatdigital-quantum-computing.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for Quantum Untuk Rakyat</span></a></div></li>
+      <li data-cat="other"><h3>Anthropic Course Completions: Claude API, Model Context Protocol, Claude Code, Agent Skills, Subagents, AI Fluency</h3><p class="soft">Anthropic, 2026</p></li>
+      <li data-cat="other"><div class="thumb"><img src="assets/preview/pmi-kickoff-agile.webp" width="880" height="880" alt="" loading="lazy"></div><h3>PMI Kickoff: Agile &amp; Predictive Project Management</h3><p class="soft">Project Management Institute (PMI), 2026</p><div class=links><a href="assets/PMI_Kickoff_Agile.png" data-img="assets/preview/pmi-kickoff-agile.webp" target="_blank" rel="noopener">Agile badge<span class="sr"> for PMI Kickoff: Agile &amp; Predictive Project Management</span></a><a href="assets/PMI_Kickoff_Predictive.png" data-img="assets/preview/pmi-kickoff-predictive.webp" target="_blank" rel="noopener">Predictive badge<span class="sr"> for PMI Kickoff: Agile &amp; Predictive Project Management</span></a></div></li>
+      <li data-cat="mod"><div class="thumb"><img src="assets/preview/rakyatdigital-ai-fluency.webp" width="880" height="623" alt="" loading="lazy"></div><h3>Rakyat Digital Series: AI, Cloud, Cybersecurity &amp; Blockchain</h3><p class="soft">Ministry of Digital Malaysia (MyDIGITAL / Intel / Microsoft), December 2025</p><div class=links><a href="assets/RakyatDigital_AI_Fluency.png" data-img="assets/preview/rakyatdigital-ai-fluency.webp" target="_blank" rel="noopener">AI Fluency<span class="sr"> for Rakyat Digital Series: AI, Cloud, Cybersecurity &amp; Blockchain</span></a><a href="assets/RakyatDigital_AI_Safety.png" data-img="assets/preview/rakyatdigital-ai-safety.webp" target="_blank" rel="noopener">AI Safety<span class="sr"> for Rakyat Digital Series: AI, Cloud, Cybersecurity &amp; Blockchain</span></a><a href="assets/RakyatDigital_Generative_AI.png" data-img="assets/preview/rakyatdigital-generative-ai.webp" target="_blank" rel="noopener">Generative AI<span class="sr"> for Rakyat Digital Series: AI, Cloud, Cybersecurity &amp; Blockchain</span></a><a href="assets/RakyatDigital_Cloud.png" data-img="assets/preview/rakyatdigital-cloud.webp" target="_blank" rel="noopener">Cloud<span class="sr"> for Rakyat Digital Series: AI, Cloud, Cybersecurity &amp; Blockchain</span></a><a href="assets/RakyatDigital_Cybersecurity.png" data-img="assets/preview/rakyatdigital-cybersecurity.webp" target="_blank" rel="noopener">CyberSAFE<span class="sr"> for Rakyat Digital Series: AI, Cloud, Cybersecurity &amp; Blockchain</span></a><a href="assets/RakyatDigital_Blockchain.png" data-img="assets/preview/rakyatdigital-blockchain.webp" target="_blank" rel="noopener">Blockchain<span class="sr"> for Rakyat Digital Series: AI, Cloud, Cybersecurity &amp; Blockchain</span></a></div></li>
+      <li data-cat="aws"><div class="thumb"><img src="assets/preview/aws-cloudquest-cloud.webp" width="880" height="680" alt="" loading="lazy"></div><h3>AWS Cloud Quest: Cloud Practitioner</h3><p class="soft">Amazon Web Services (AWS), December 2025</p><div class=links><a href="assets/AWS_CloudQuest_Cloud.pdf" data-img="assets/preview/aws-cloudquest-cloud.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for AWS Cloud Quest: Cloud Practitioner</span></a><a href="https://www.credly.com/badges/3a0f101f-fb83-40f0-9bb8-1f75e5a3f3fe/public_url" target="_blank" rel="noopener">Credly badge<span class="sr"> for AWS Cloud Quest: Cloud Practitioner</span></a></div></li>
+      <li data-cat="aws"><div class="thumb"><img src="assets/preview/aws-cloudquest-solutions-architect.webp" width="880" height="680" alt="" loading="lazy"></div><h3>AWS Cloud Quest: Solutions Architect</h3><p class="soft">Amazon Web Services (AWS), December 2025</p><div class=links><a href="assets/AWS_CloudQuest_Solutions%20Architect.pdf" data-img="assets/preview/aws-cloudquest-solutions-architect.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for AWS Cloud Quest: Solutions Architect</span></a><a href="https://www.credly.com/badges/e046e2b0-179e-4f14-a126-2682a7aaa29d/public_url" target="_blank" rel="noopener">Credly badge<span class="sr"> for AWS Cloud Quest: Solutions Architect</span></a></div></li>
+      <li data-cat="aws"><div class="thumb"><img src="assets/preview/aws-cloudquest-serverlessdeveloper.webp" width="880" height="680" alt="" loading="lazy"></div><h3>AWS Cloud Quest: Serverless Developer</h3><p class="soft">Amazon Web Services (AWS), December 2025</p><div class=links><a href="assets/AWS_CloudQuest_ServerlessDeveloper.pdf" data-img="assets/preview/aws-cloudquest-serverlessdeveloper.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for AWS Cloud Quest: Serverless Developer</span></a><a href="https://www.credly.com/badges/262d9b99-89d2-4135-aea0-7f659ef6cb47/public_url" target="_blank" rel="noopener">Credly badge<span class="sr"> for AWS Cloud Quest: Serverless Developer</span></a></div></li>
+      <li data-cat="aws"><div class="thumb"><img src="assets/preview/aws-cloudquest-genai.webp" width="880" height="680" alt="" loading="lazy"></div><h3>AWS Cloud Quest: Generative AI Practitioner</h3><p class="soft">Amazon Web Services (AWS), December 2025</p><div class=links><a href="assets/AWS_CloudQuest_GenAI.pdf" data-img="assets/preview/aws-cloudquest-genai.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for AWS Cloud Quest: Generative AI Practitioner</span></a><a href="https://www.credly.com/badges/1fe43884-26ec-4608-bb89-9e7a94998130/public_url" target="_blank" rel="noopener">Credly badge<span class="sr"> for AWS Cloud Quest: Generative AI Practitioner</span></a></div></li>
+      <li data-cat="aws"><div class="thumb"><img src="assets/preview/aws-ai-practitioner.webp" width="880" height="680" alt="" loading="lazy"></div><h3>AWS Official Practice Exam: AI Practitioner (AIF-C01)</h3><p class="soft">Amazon Web Services (AWS), December 2025</p><div class=links><a href="assets/AWS_AI_Practitioner.pdf" data-img="assets/preview/aws-ai-practitioner.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for AWS Official Practice Exam: AI Practitioner (AIF-C01)</span></a></div></li>
+      <li data-cat="aws"><div class="thumb"><img src="assets/preview/aws-cloud-practitioner.webp" width="880" height="680" alt="" loading="lazy"></div><h3>AWS Official Practice Exam: Cloud Practitioner (CLF-C02)</h3><p class="soft">Amazon Web Services (AWS), December 2025</p><div class=links><a href="assets/AWS_Cloud_Practitioner.pdf" data-img="assets/preview/aws-cloud-practitioner.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for AWS Official Practice Exam: Cloud Practitioner (CLF-C02)</span></a></div></li>
+      <li data-cat="aws"><div class="thumb"><img src="assets/preview/aws-developer.webp" width="880" height="680" alt="" loading="lazy"></div><h3>AWS Official Practice Exam: Developer Associate (DVA-C02)</h3><p class="soft">Amazon Web Services (AWS), December 2025</p><div class=links><a href="assets/AWS_Developer.pdf" data-img="assets/preview/aws-developer.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for AWS Official Practice Exam: Developer Associate (DVA-C02)</span></a></div></li>
+      <li data-cat="aws"><div class="thumb"><img src="assets/preview/aws-solutions-architect.webp" width="880" height="680" alt="" loading="lazy"></div><h3>AWS Official Practice Exam: Solutions Architect Associate (SAA-C03)</h3><p class="soft">Amazon Web Services (AWS), December 2025</p><div class=links><a href="assets/AWS_Solutions_Architect.pdf" data-img="assets/preview/aws-solutions-architect.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for AWS Official Practice Exam: Solutions Architect Associate (SAA-C03)</span></a></div></li>
+      <li data-cat="other"><div class="thumb"><img src="assets/preview/ericsson-badge.webp" width="739" height="880" alt="" loading="lazy"></div><h3>MY5G Ericsson Malaysia Pioneers Programme</h3><p class="soft">Ericsson, October 2025</p><div class=links><a href="assets/Ericsson_Badge.png" data-img="assets/preview/ericsson-badge.webp" target="_blank" rel="noopener">Badge<span class="sr"> for MY5G Ericsson Malaysia Pioneers Programme</span></a><a href="https://www.credly.com/badges/8e4c6d1a-206e-455f-8e2d-15d837c1a6b9/public_url" target="_blank" rel="noopener">Credly badge<span class="sr"> for MY5G Ericsson Malaysia Pioneers Programme</span></a><a href="assets/Ericsson_Mod1.pdf" data-img="assets/preview/ericsson-mod1.webp" target="_blank" rel="noopener">Module 1<span class="sr"> for MY5G Ericsson Malaysia Pioneers Programme</span></a><a href="assets/Ericsson_Mod2.pdf" data-img="assets/preview/ericsson-mod2.webp" target="_blank" rel="noopener">Module 2<span class="sr"> for MY5G Ericsson Malaysia Pioneers Programme</span></a><a href="assets/Ericsson_Mod3.pdf" data-img="assets/preview/ericsson-mod3.webp" target="_blank" rel="noopener">Module 3<span class="sr"> for MY5G Ericsson Malaysia Pioneers Programme</span></a></div></li>
+      <li data-cat="act"><div class="thumb"><img src="assets/preview/great-ai-hackathon.webp" width="880" height="622" alt="" loading="lazy"></div><h3>Great Malaysia AI Hackathon</h3><p class="soft">APU, September 2025</p><div class=links><a href="assets/Great%20AI%20Hackathon.png" data-img="assets/preview/great-ai-hackathon.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for Great Malaysia AI Hackathon</span></a></div></li>
+      <li data-cat="act"><div class="thumb"><img src="assets/preview/low-wei-ling-fintech101.webp" width="880" height="680" alt="" loading="lazy"></div><h3>The FinTech 101 Seminar</h3><p class="soft">Malaysian Youth FinTech Association, August 2025</p><div class=links><a href="assets/LOW%20WEI%20LING_FINTECH101.pdf" data-img="assets/preview/low-wei-ling-fintech101.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for The FinTech 101 Seminar</span></a></div></li>
+      <li data-cat="act"><div class="thumb"><img src="assets/preview/apu-sustainability-hackathon.webp" width="880" height="623" alt="" loading="lazy"></div><h3>APU Sustainability Hackathon</h3><p class="soft">APU, July 2025</p><div class=links><a href="assets/APU%20Sustainability%20Hackathon.pdf" data-img="assets/preview/apu-sustainability-hackathon.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for APU Sustainability Hackathon</span></a></div></li>
+      <li data-cat="other"><div class="thumb"><img src="assets/preview/ai-fluency.webp" width="623" height="880" alt="" loading="lazy"></div><h3>AI Fluency: Explore AI for All</h3><p class="soft">HRD Corp e-LATiH, March 2025</p><div class=links><a href="assets/AI%20Fluency.pdf" data-img="assets/preview/ai-fluency.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for AI Fluency: Explore AI for All</span></a></div></li>
+      <li data-cat="act"><div class="thumb"><img src="assets/preview/apu-peer-leader-math-tutoring.webp" width="880" height="608" alt="" loading="lazy"></div><h3>Peer Leader (Adapted Classwide Peer Tutoring)</h3><p class="soft">APU, August to November 2024</p><p>Facilitated peer learning sessions to enhance group understanding of academic topics.</p><div class=links><a href="assets/APU_Peer_Leader_Math_Tutoring.jpeg" data-img="assets/preview/apu-peer-leader-math-tutoring.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for Peer Leader (Adapted Classwide Peer Tutoring)</span></a></div></li>
+      <li data-cat="other"><div class="thumb"><img src="assets/preview/low-wei-ling-ai-aware-badge.webp" width="715" height="880" alt="" loading="lazy"></div><h3>AI Aware &amp; Appreciation Badges</h3><p class="soft">MDEC &amp; Intel, 2024</p><div class=links><a href="assets/LOW%20WEI%20LING_AI_AWARE_BADGE.png" data-img="assets/preview/low-wei-ling-ai-aware-badge.webp" target="_blank" rel="noopener">Aware badge<span class="sr"> for AI Aware &amp; Appreciation Badges</span></a><a href="assets/LOW%20WEI%20LING_AI_APPRECIATE_BADGE.png" data-img="assets/preview/low-wei-ling-ai-appreciate-badge.webp" target="_blank" rel="noopener">Appreciation badge<span class="sr"> for AI Aware &amp; Appreciation Badges</span></a></div></li>
+      <li data-cat="act"><div class="thumb"><img src="assets/preview/digital-literacy-awareness-webinar.webp" width="880" height="623" alt="" loading="lazy"></div><h3>Digital Literacy Awareness Webinar: Responsible Use of AI in Academic Learning</h3><p class="soft">APU</p><div class=links><a href="assets/Digital_Literacy_Awareness_Webinar.pdf" data-img="assets/preview/digital-literacy-awareness-webinar.webp" target="_blank" rel="noopener">Certificate<span class="sr"> for Digital Literacy Awareness Webinar: Responsible Use of AI in Academic Learning</span></a></div></li>
+      </ul>
+      <div class="viewer" data-viewer>
+        <a href="assets/RakyatDigital_Personal_Data_Protection.pdf" target="_blank" rel="noopener" tabindex="-1"><img src="assets/preview/rakyatdigital-personal-data-protection.webp" alt="Preview: Personal Data Protection"></a>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="band end">
+  <div class="wrap">
+    <div class="ask">
+    <h2>Hiring a graduate software engineer for 2027?</h2>
+    <div class="row">
+      <a class="btn" href="mailto:weilinglow0926@gmail.com">Email me <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      <a class="btn line" href="assets/RESUME.pdf" target="_blank" rel="noopener">Open résumé (PDF)</a>
+    </div>
+    </div>
+    <div class="fine">
+      <p><a href="https://github.com/Ling2609">GitHub</a><a href="https://www.linkedin.com/in/low-weiling-b7b190364/">LinkedIn</a></p>
+      <p>© 2026 Low Wei Ling</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

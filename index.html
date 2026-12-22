@@ -1,86 +1,211 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Low Wei Ling | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Low Wei Ling | Software Engineer Portfolio</title>
+  <meta name="description" content="Projects in Java, Python and React. Seeking a graduate software engineering role from 2027.">
+  <link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    // Light is the default at any hour, and its sky follows the clock in Malaysia. Dark is on only if the visitor picked it.
+    // To preview an hour, add ?sky=18 to the address (?sky=22 shows dark).
+    function setSky() {
+      const asked = new URLSearchParams(location.search).get('sky'); let pick = null;
+      try { pick = asked === null ? localStorage.getItem('look') : null; } catch {}
+      const h = +(asked ?? (Date.now() / 36e5 + 8) % 24), dark = asked === null ? pick === 'dark' : h < 6.5 || h >= 19.5;
+      document.documentElement.dataset.sky = dark ? 'night' : h < 9 || h >= 19.5 ? 'dawn' : h < 17 ? 'day' : 'gold';
+      document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#2c3b5e' : '#ffffff');
+    }
+    setSky();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Low Wei Ling | Software Engineer Portfolio">
+  <meta property="og:description" content="Projects in Java, Python and React. Seeking a graduate software engineering role from 2027.">
+  <meta property="og:image" content="https://ling2609.github.io/assets/share.jpg">
+  <meta property="og:url" content="https://ling2609.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" href="https://github.com/Ling2609.png">
-
-    <meta property="og:title" content="Low Wei Ling | Software Engineer Portfolio">
-    <meta property="og:description" content="Projects in Java, Python and React. Seeking a graduate software engineering role from 2027.">
-    <meta property="og:image" content="https://github.com/Ling2609.png">
-    <meta property="og:url" content="https://ling2609.github.io/">
-    <meta name="theme-color" content="#3498db">
+  <script src="silk.js" defer></script>
+  <script src="plan.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="match.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 25V13h14" stroke="#10213f" stroke-width="4.5"/><path d="m19 6 8 7-8 7z" fill="#ffc21f" stroke="#ffc21f" stroke-width="2.5"/></svg>Low Wei Ling</a>
+    <nav aria-label="Main"><ul><li><a href="index.html" aria-current=page>Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="achievements.html">Achievements</a></li><li><a href="connect.html">Connect</a></li></ul></nav>
+    <button type="button" class="look" data-look hidden>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7 9.8 9.8 0 1 0 12.6 12.6.6.6 0 0 0-.7-.8Z"/></svg>
+    </button>
+  </div>
+  <canvas data-silk aria-hidden="true"></canvas>
+  <div class="wrap hero">
+    <div>
+      <p class="now" data-now>Kuala Lumpur, Malaysia</p>
+      <h1><span>Low</span> <span>Wei Ling</span></h1>
+      <p class="lead">Final-year software engineering student at APU, with a backend internship at NTT DATA Payment Services. Seeking a graduate role from 2027.</p>
+      <div class="row">
+        <a class="btn" href="projects.html">See projects <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+        <a class="btn line" href="assets/RESUME.pdf" target="_blank" rel="noopener">Open résumé (PDF)</a>
+      </div>
+      <ul class="facts">
+        <li><strong>3.71</strong> current CGPA</li>
+        <li><a href="projects.html"><strong>7</strong> projects</a></li>
+        <li><a href="achievements.html"><strong>26</strong> certificates and events</a></li>
+      </ul>
+    </div>
+    <div class="plan" data-plan>
+      <div class="sheet">
+      <svg viewBox="-28 -10 832 694" role="group" aria-label="Evacuation floor plan. Block a corridor point and the route changes. Use the arrow keys to move between points."></svg>
+      <div class="plan-bar">
+        <strong data-plan-status>Office B to Exit 1</strong>
+        <button type="button" class="drill" data-plan-drill>Start fire drill</button>
+        <label><span>From</span> <select aria-label="Start room"></select></label>
+        <button type="button" data-plan-clear>Clear</button>
+        <button type="button" data-plan-play>Pause</button>
+      </div>
+      <p class="plan-note">Click a corridor to block it, or start a drill and watch A* outrun the fire. Floor plan from <a href="projects.html#lumina">Lumina</a>, 1st Runner-Up at Tech 4 Good 2026.</p>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap trail">
+  <section class="stop" id="experience"><span class="pattern" style="--p:url(assets/patterns/messages.svg)" aria-hidden="true"></span>
+    <h2>Experience and education</h2>
+    <div class="job">
+      <div>
+        <h3>NTT DATA Payment Services</h3>
+        <p>Practical Trainee, Backend Software Engineering</p>
+        <p class="soft">January to April 2026</p>
+      </div>
+      <ul>
+        <li>Developed and tested ISO 8583 payment message handling in C#.</li>
+        <li>Load-tested a payment simulator with JMeter and fixed a logging bottleneck.</li>
+        <li>Debugged SQL Server stored procedures for fee and GST calculations.</li>
+        <li>Migrated database logic from MS SQL Server to PostgreSQL and tested the website against it.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div>
+        <h3>Asia Pacific University of Technology &amp; Innovation (APU)</h3>
+        <p>B.Sc. (Hons) in Software Engineering</p>
+        <p class="soft">Expected graduation: 2027</p>
+      </div>
+      <ul>
+        <li>Current CGPA: <strong>3.71</strong></li>
+        <li><a href="achievements.html">Vice Chancellor's List</a> for Academic Excellence, 2024/2025</li>
+        <li>Languages: English, Chinese, Malay</li>
+      </ul>
+    </div>
+  </section>
 
-    <header>
-        <h1>Low Wei Ling</h1>
-        <p>Software Engineering Student @ APU | Seeking a graduate role from 2027</p>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="projects.html">Projects</a>
-            <a href="achievements.html">Achievements</a>
-            <a href="connect.html">Connect</a>
-        </nav>
-    </header>
+  <section class="stop"><span class="pattern" style="--p:url(assets/patterns/windows.svg)" aria-hidden="true"></span>
+    <h2>Selected projects</h2>
+    <div class="duo">
+      <article><span class="pattern" style="--p:url(assets/patterns/map.svg)" aria-hidden="true"></span>
+      <a class="shot" href="projects.html#skillmap" aria-label="More about SkillMap"><img src="assets/shots/skillmap-dashboard.webp" width="1440" height="900" alt="SkillMap student dashboard: five of ten skills matched for the chosen goal, with top job matches" loading=lazy></a>
+      <div>
+        <h3>SkillMap</h3>
+        <p>My final year project. It turns academic records into skill profiles, matches them to live Malaysian and Singapore ICT jobs and explains the skill gaps.</p>
+        <p class="stack">React, FastAPI, PostgreSQL, MongoDB</p>
+      </div>
+      </article>
+      <article><span class="pattern" style="--p:url(assets/patterns/floor.svg)" aria-hidden="true"></span>
+      <a class="shot whole" href="projects.html#lumina" aria-label="More about Lumina"><img src="assets/shots/lumina-twin.webp" width="1296" height="936" alt="Lumina dashboard: digital twin floor plan with rooms, corridor sensor points and three exits" loading=lazy></a>
+      <div>
+        <h3>Lumina Smart Evacuation System</h3>
+        <p>1st Runner-Up, Tech 4 Good Challenge 2026. A team-of-3 prototype that reroutes evacuees as hazards change. I worked on firmware, A* rerouting, backend and the dashboard.</p>
+        <p class="stack">Python, Flask, React, ESP32, Arduino IDE, MQTT, YOLO</p>
+      </div>
+      </article>
+    </div>
+    <p class="more"><a class="btn" href="projects.html">See all seven projects <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></p>
+  </section>
 
-    <section class="intro">
-        <h2>About Me</h2>
-        <p>
-            Hi! I’m Wei Ling, a final-year Software Engineering student with backend industry experience from NTT DATA Payment Services (January–April 2026). I build applications in Java and Python, and my final year project is SkillMap, an academic-to-career platform.
-        </p>
-    </section>
+  <section class="stop"><span class="pattern" style="--p:url(assets/patterns/blocks.svg)" aria-hidden="true"></span>
+    <h2>Skills, and where I used them</h2>
+    <div class="skills" data-skillmap>
+      <svg aria-hidden="true" preserveAspectRatio="none"></svg>
+      <dl>
+          <div><dt>Programming</dt><dd><button type="button" data-used="hotel" aria-pressed="false">Java</button><button type="button" data-used="skillmap lumina" aria-pressed="false">Python</button><button type="button" data-used="ntt" aria-pressed="false">C#</button><button type="button" data-used="hospital" aria-pressed="false">C++</button><button type="button" data-used="skillmap lumina makan" aria-pressed="false">JavaScript</button><button type="button" data-used="ratings" aria-pressed="false">R</button></dd></div>
+          <div><dt>Backend</dt><dd><button type="button" data-used="hotel" aria-pressed="false">Jakarta EE</button><button type="button" data-used="skillmap" aria-pressed="false">FastAPI</button><button type="button" data-used="lumina" aria-pressed="false">Flask</button></dd></div>
+          <div><dt>Frontend and mobile</dt><dd><button type="button" data-used="skillmap lumina" aria-pressed="false">React</button><button type="button" data-used="makan" aria-pressed="false">HTML</button><button type="button" data-used="makan" aria-pressed="false">CSS</button><button type="button" data-used="focus" aria-pressed="false">Flutter (Dart)</button></dd></div>
+          <div><dt>Database</dt><dd><button type="button" data-used="ntt" aria-pressed="false">MS SQL Server</button><button type="button" data-used="ntt skillmap hotel" aria-pressed="true">PostgreSQL</button><button type="button" data-used="skillmap" aria-pressed="false">MongoDB</button><button type="button" data-used="focus" aria-pressed="false">Firebase Firestore</button></dd></div>
+          <div><dt>Cloud and tools</dt><dd><button type="button" data-used="aws" aria-pressed="false">AWS</button><button type="button" data-used="skillmap lumina hotel makan focus hospital ratings" aria-pressed="false">Git</button><button type="button" data-used="skillmap lumina hotel makan focus hospital ratings" aria-pressed="false">GitHub</button><button type="button" data-used="ntt" aria-pressed="false">JMeter</button><button type="button" data-used="focus" aria-pressed="false">Android Studio</button><button type="button" data-used="lumina" aria-pressed="false">Arduino IDE</button></dd></div>
+      </dl>
+      <ul class="work" aria-label="Where the chosen skill was used">
+          <li data-work="ntt" data-name="NTT DATA internship" class=is-on>NTT DATA internship</li>
+          <li data-work="skillmap" data-name="SkillMap" class=is-on>SkillMap</li>
+          <li data-work="lumina" data-name="Lumina">Lumina</li>
+          <li data-work="hotel" data-name="APU Hotel Management" class=is-on>APU Hotel Management</li>
+          <li data-work="makan" data-name="Makan Apa?">Makan Apa?</li>
+          <li data-work="focus" data-name="Productivity Tracking App">Productivity Tracking App</li>
+          <li data-work="hospital" data-name="Hospital Patient Care">Hospital Patient Care</li>
+          <li data-work="ratings" data-name="Customer Analytics">Customer Analytics</li>
+          <li data-work="aws" data-name="AWS Cloud Quest badges">AWS Cloud Quest badges</li>
+      </ul>
+      <span class="sr" aria-live="polite" data-skill-said></span>
+    </div>
+  </section>
 
-    <section class="education">
-        <h2>💼 Experience</h2>
-        <div class="edu-item">
-            <h3>NTT DATA Payment Services</h3>
-            <p><strong>Industrial Placement, Backend Software Engineering</strong> | January – April 2026</p>
-            <ul>
-                <li>Developed and tested ISO 8583 payment message handling in C#.</li>
-                <li>Load-tested a payment simulator with JMeter and fixed a logging bottleneck.</li>
-                <li>Debugged SQL Server stored procedures for fee and GST calculations.</li>
-                <li>Migrated database logic from MS SQL Server to PostgreSQL and tested the website against it.</li>
-            </ul>
+  <section class="stop" id="job-fit"><span class="pattern" style="--p:url(assets/patterns/matches.svg)" aria-hidden="true"></span>
+    <h2>Check my fit for your job</h2>
+    <div class="match" data-match>
+      <div>
+        <label for="ad">Paste a job ad here. This one is an example.</label>
+        <div class="ad">
+          <div data-mirror aria-hidden="true"></div>
+          <textarea id="ad" spellcheck="false" autocomplete="off">Graduate Software Engineer
+
+What you will do
+Build web services in Java or Python and connect them to a React front end through REST APIs.
+Write SQL for PostgreSQL and tune slow queries.
+Test your work with unit tests and JMeter.
+
+Good to have
+Docker, TypeScript, or some AWS.
+Git and Agile teamwork.
+English, with Mandarin as a plus.</textarea>
         </div>
-    </section>
-
-    <section class="education">
-        <h2>🎓 Education</h2>
-        <div class="edu-item">
-            <h3>Asia Pacific University of Technology & Innovation (APU)</h3>
-            <p><strong>B.Sc. (Hons) in Software Engineering</strong> | Expected Graduation: 2027</p>
-            <p>Current CGPA: <strong>3.71</strong></p>
-            <p><em>Awarded Vice Chancellor's List for Academic Excellence (2024/2025)</em></p>
+        <div class="under">
+          <p>Simple word matching in your browser. Your text is never sent or saved.</p>
+          <button type="button" class="btn line" data-clear>Clear and paste yours</button>
         </div>
-    </section>
-
-    <section class="skills">
-        <h2>💻 Technical Skills</h2>
-        <ul>
-            <li>Programming: Java, Python, C#, C++, JavaScript, R</li>
-            <li>Backend: Jakarta EE, FastAPI, Flask</li>
-            <li>Frontend &amp; Mobile: React, HTML, CSS, Flutter (Dart)</li>
-            <li>Database: PostgreSQL, MongoDB, Firebase Firestore</li>
-            <li>Cloud &amp; Tools: AWS, Git, GitHub</li>
-        </ul>
-    </section>
-
-    <section class="skills">
-        <h2>🌐 Languages</h2>
-        <ul>
-            <li>English</li>
-            <li>Chinese</li>
-            <li>Malay</li>
-        </ul>
-    </section>
-
-    <footer>
-        <p>© 2026 Low Wei Ling. All Rights Reserved.</p>
-    </footer>
-
+      </div>
+      <div class="result">
+        <p class="sum" role="status" data-said></p>
+        <div class="cells" data-cells aria-hidden="true"></div>
+        <ul class="have" data-have aria-label="Skills I have used, and where"></ul>
+        <div class="gap" data-gap hidden>
+          <p>Not shown on this site</p>
+          <ul></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="band end">
+  <div class="wrap">
+    <div class="ask">
+    <h2>Hiring a graduate software engineer for 2027?</h2>
+    <div class="row">
+      <a class="btn" href="mailto:weilinglow0926@gmail.com">Email me <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      <a class="btn line" href="assets/RESUME.pdf" target="_blank" rel="noopener">Open résumé (PDF)</a>
+    </div>
+    </div>
+    <div class="fine">
+      <p><a href="https://github.com/Ling2609">GitHub</a><a href="https://www.linkedin.com/in/low-weiling-b7b190364/">LinkedIn</a></p>
+      <p>© 2026 Low Wei Ling</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

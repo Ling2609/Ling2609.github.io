@@ -1,75 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connect | Low Wei Ling</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect | Low Wei Ling</title>
+  <meta name="description" content="Projects in Java, Python and React. Seeking a graduate software engineering role from 2027.">
+  <link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    // Light is the default at any hour, and its sky follows the clock in Malaysia. Dark is on only if the visitor picked it.
+    // To preview an hour, add ?sky=18 to the address (?sky=22 shows dark).
+    function setSky() {
+      const asked = new URLSearchParams(location.search).get('sky'); let pick = null;
+      try { pick = asked === null ? localStorage.getItem('look') : null; } catch {}
+      const h = +(asked ?? (Date.now() / 36e5 + 8) % 24), dark = asked === null ? pick === 'dark' : h < 6.5 || h >= 19.5;
+      document.documentElement.dataset.sky = dark ? 'night' : h < 9 || h >= 19.5 ? 'dawn' : h < 17 ? 'day' : 'gold';
+      document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#2c3b5e' : '#ffffff');
+    }
+    setSky();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Connect | Low Wei Ling">
+  <meta property="og:description" content="Projects in Java, Python and React. Seeking a graduate software engineering role from 2027.">
+  <meta property="og:image" content="https://ling2609.github.io/assets/share.jpg">
+  <meta property="og:url" content="https://ling2609.github.io/connect.html">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" href="https://github.com/Ling2609.png">
-
-    <meta property="og:title" content="Low Wei Ling | Software Engineer Portfolio">
-    <meta property="og:description" content="Projects in Java, Python and React. Seeking a graduate software engineering role from 2027.">
-    <meta property="og:image" content="https://github.com/Ling2609.png">
-    <meta property="og:url" content="https://ling2609.github.io/">
-    <meta name="theme-color" content="#3498db">
+  <script src="site.js" defer></script>
 </head>
 <body>
-
-    <header>
-        <h1>Let's Connect</h1>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="projects.html">Projects</a>
-            <a href="achievements.html">Achievements</a>
-            <a href="connect.html">Connect</a>
-        </nav>
-    </header>
-
-    <section class="intro">
-        <h2>👋 Get in Touch</h2>
-        <p>
-            I’m looking for graduate software engineering roles starting <strong>2027</strong>.
-            Feel free to reach out via email or phone.
-        </p>
-    </section>
-
-    <section>
-        <h2>📬 Contact Information</h2>
-        <ul class="contact-list">
-            <li>
-                <strong>📧 Email:</strong> 
-                <a href="mailto:weilinglow0926@gmail.com">weilinglow0926@gmail.com</a>
-            </li>
-            <li>
-                <strong>📞 Phone:</strong> 
-                <a href="tel:+60122396510">+60 12-2396510</a>
-            </li>
-            <li>
-                <strong>📍 Location:</strong> Bukit Jalil, Kuala Lumpur
-            </li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>💼 Professional Profiles</h2>
-        <div class="button-group">
-            <a href="https://github.com/Ling2609" target="_blank" class="resume-btn btn-github">🐙GitHub Profile</a>
-            <a href="https://www.linkedin.com/in/low-weiling-b7b190364/" target="_blank" class="resume-btn btn-linkedin">🔗 LinkedIn Profile</a>
-        </div>
-    </section>
-
-    <section>
-        <h2>📂 Official Credentials</h2>
-        <p>View or download my official credentials.</p>
-        <div class="button-group">
-            <a href="assets/RESUME.pdf" target="_blank" class="resume-btn btn-resume">📄 Download Resume</a>
-        </div>
-    </section>
-
-    <footer>
-        <p>© 2026 Low Wei Ling. All Rights Reserved.</p>
-    </footer>
-
+<a class="skip" href="#main">Skip to content</a>
+<header class="band top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 25V13h14" stroke="#10213f" stroke-width="4.5"/><path d="m19 6 8 7-8 7z" fill="#ffc21f" stroke="#ffc21f" stroke-width="2.5"/></svg>Low Wei Ling</a>
+    <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="achievements.html">Achievements</a></li><li><a href="connect.html" aria-current=page>Connect</a></li></ul></nav>
+    <button type="button" class="look" data-look hidden>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7 9.8 9.8 0 1 0 12.6 12.6.6.6 0 0 0-.7-.8Z"/></svg>
+    </button>
+  </div>
+  <div class="wrap title">
+    <h1>Let's connect</h1>
+    <p>I'm looking for graduate software engineering roles starting in 2027. Email or phone both work.</p>
+  </div>
+</header>
+<main id="main">
+<div class="wrap trail">
+  <section class="stop"><span class="pattern" style="--p:url(assets/patterns/signal.svg)" aria-hidden="true"></span>
+    <h2>Contact details</h2>
+    <div class="reach">
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:weilinglow0926@gmail.com" data-email>weilinglow0926@gmail.com</a><button class="btn" type="button" data-copy="weilinglow0926@gmail.com" aria-live="polite">Copy email</button></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+60122396510">+60 12-2396510</a></dd></div>
+        <div><dt>Location</dt><dd>Bukit Jalil, Kuala Lumpur</dd></div>
+        <div><dt>Profiles</dt><dd><a href="https://github.com/Ling2609" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/low-weiling-b7b190364/" target="_blank" rel="noopener">LinkedIn</a></dd></div>
+      </dl>
+      <div class="cv">
+        <a class="shot" href="assets/RESUME.pdf" target="_blank" rel="noopener"><img src="assets/preview/resume.webp" width="953" height="1348" alt="First page of my résumé"></a>
+        <a class="btn" href="assets/RESUME.pdf" target="_blank" rel="noopener">Open résumé (PDF) <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="band end short">
+  <div class="wrap">
+    <div class="fine">
+      <p><a href="https://github.com/Ling2609">GitHub</a><a href="https://www.linkedin.com/in/low-weiling-b7b190364/">LinkedIn</a></p>
+      <p>© 2026 Low Wei Ling</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
