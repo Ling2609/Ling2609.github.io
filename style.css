@@ -763,3 +763,10 @@ html:not([data-sky=night]) .top:has(> .title) .title p { color: #2c3d5b; }
 }
 @media (max-width: 760px) { html:not([data-sky=night]) .top > .title::after { opacity: .16; } }
 @media (max-width: 340px) { .wins > div { grid-template-columns: minmax(0, 1fr); flex-direction: column; align-items: flex-start; } }   /* very narrow: the picture goes above the words */
+
+/* The closing strip is a quiet thank-you, not a headline */
+.end .ask { padding-block: 12px; gap: 10px 24px; }
+.ask h2 { margin: 0; font-size: 1rem; font-weight: 560; line-height: 1.4; letter-spacing: -.005em; }
+.ask .row { gap: 8px; }
+@media (min-width: 761px) { .ask .btn { min-height: 36px; padding: 5px 14px; font-size: .92rem; } }   /* phones keep the full size for fingers */
+@media (max-width: 760px) { .end .ask { padding-block: 16px; } }
